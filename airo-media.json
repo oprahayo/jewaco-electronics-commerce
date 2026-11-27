@@ -1,0 +1,14 @@
+{
+  "pages/home/laptops-computers": {
+    "mediaType": "image",
+    "currentUrl": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&q=80",
+    "searchQuery": "",
+    "alternatives": [
+      "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&q=80"
+    ],
+    "userModified": false,
+    "sourceRef": "src/pages/index.tsx:197",
+    "createdAt": "2026-04-12T15:19:28.353Z",
+    "lastUpdated": "2026-04-12T15:19:28.353Z"
+  }
+}

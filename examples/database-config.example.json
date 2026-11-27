@@ -1,0 +1,11 @@
+{
+  "DATABASE": {
+    "VALUE": {
+      "HOST": "localhost",
+      "PORT": 3306,
+      "USERNAME": "replace_with_database_user",
+      "PASSWORD": "replace_with_database_password",
+      "NAME": "jewaco"
+    }
+  }
+}

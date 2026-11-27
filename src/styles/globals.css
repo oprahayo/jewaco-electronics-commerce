@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 223 100% 99%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --popover: 223 100% 99%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 100% 97%;
+    --secondary-foreground: 0 0% 44%;
+    --muted: 214 100% 97%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 95% 93%;
+    --input: 214 95% 93%;
+    --ring: 224 76% 48%;
+
+    --chart-1: 224 77% 78%;
+    --chart-2: 224 77% 63%;
+    --chart-3: 224 76% 48%;
+    --chart-4: 224 76% 33%;
+    --chart-5: 225 76% 18%;
+
+    --sidebar: 214 100% 97%;
+    --sidebar-foreground: 0 0% 4%;
+    --sidebar-primary: 224 76% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 91% 60%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 214 95% 93%;
+    --sidebar-ring: 224 76% 48%;
+
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: ui-serif, Georgia, serif;
+    --font-mono: ui-monospace, monospace;
+
+    --radius: 0.75rem;
+
+    --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.04);
+    --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.06);
+    --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.08), 0 1px 2px -1px hsl(0 0% 0% / 0.06);
+    --shadow: 0 2px 8px 0px hsl(0 0% 0% / 0.08), 0 1px 2px -1px hsl(0 0% 0% / 0.06);
+    --shadow-md: 0 4px 12px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.08);
+    --shadow-lg: 0 8px 24px 0px hsl(0 0% 0% / 0.12), 0 4px 8px -2px hsl(0 0% 0% / 0.08);
+    --shadow-xl: 0 16px 40px 0px hsl(0 0% 0% / 0.14), 0 8px 16px -4px hsl(0 0% 0% / 0.10);
+    --shadow-2xl: 0 24px 60px 0px hsl(0 0% 0% / 0.20);
+
+    /* Jewaco custom */
+    --brand: #1D4ED8;
+    --brand-light: #EFF6FF;
+    --brand-dark: #1E3A8A;
+    --cream: #F8FAFF;
+    --cream-dark: #EFF6FF;
+    --whatsapp: #25D366;
+    --ticker-bg: #DC2626;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading) !important;
+    font-weight: 600;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation-duration: 0.2s;
+    animation-fill-mode: both;
+  }
+
+  .fade-in {
+    animation-name: fadeIn;
+  }
+
+  .slide-up {
+    animation-name: slideUp;
+    animation-duration: 0.3s;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    animation-fill-mode: both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .ticker-animate {
+    animation: ticker 18s linear infinite;
+    white-space: nowrap;
+  }
+
+  /* Marquee for alert ticker */
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .marquee-track {
+    display: inline-block;
+    animation: marquee 22s linear infinite;
+  }
+
+  /* ─── Mobile: narrow phone shell ─── */
+  .app-shell {
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+    min-height: 100dvh;
+    position: relative;
+    background: hsl(var(--background));
+    box-shadow: 0 0 0 1px hsl(var(--border)), 0 4px 40px rgba(0,0,0,0.06);
+    overflow-x: clip;
+  }
+
+  /* Desktop wrapper background */
+  body {
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 50%, #EFF6FF 100%) !important;
+  }
+
+  /* ─── Desktop: expand to full width, capped at 1280px ─── */
+  @media (min-width: 768px) {
+    .app-shell {
+      max-width: 1280px !important;
+      margin: 0 auto;
+      box-shadow: none;
+      background: hsl(var(--background));
+    }
+
+    /* Remove max-width constraints on desktop for content areas */
+    .app-shell > div[class*="max-w-"],
+    .app-shell .max-w-xl,
+    .app-shell .max-w-2xl,
+    .app-shell .max-w-3xl,
+    .app-shell .max-w-4xl {
+      max-width: 100% !important;
+    }
+
+    body {
+      background: hsl(var(--background)) !important;
+    }
+
+    .mobile-only {
+      display: none !important;
+    }
+  }
+
+  /* ─── Mobile: hide desktop-only elements ─── */
+  @media (max-width: 767px) {
+    .app-shell {
+      box-shadow: none;
+    }
+    body {
+      background: hsl(var(--background)) !important;
+    }
+    .desktop-only {
+      display: none !important;
+    }
+  }
+
+  /* ─── Desktop page layout: sidebar + content ─── */
+  .desktop-layout {
+    display: block; /* mobile: single column */
+    min-height: calc(100dvh - 104px);
+  }
+
+  .desktop-sidebar {
+    display: none; /* hidden on mobile */
+    width: 240px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 104px;
+    height: calc(100dvh - 104px);
+    overflow-y: auto;
+    border-right: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+  }
+
+  .desktop-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  @media (min-width: 768px) {
+    .desktop-layout {
+      display: flex;
+    }
+    .desktop-sidebar {
+      display: block;
+    }
+  }
+
+  /* Safe area for bottom nav */
+  .pb-safe {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Bottom nav height */
+  .bottom-nav-height {
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Touch-friendly */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Line clamp */
+  .line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+  .line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+  /* Scrollbar hide */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Orange gradient → Blue gradient */
+  .orange-gradient {
+    background: linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%);
+  }
+
+  /* Card hover */
+  .card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Bottom sheet overlay */
+  .sheet-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+  }
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+  /* Lock horizontal scroll at the root — both must be set together */
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+#app {
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+/* PWA viewport */
+@supports (height: 100dvh) {
+  .min-h-screen { min-height: 100dvh; }
+}

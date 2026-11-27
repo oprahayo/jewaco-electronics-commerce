@@ -1,109 +1,82 @@
-# Jewaco Electronics Commerce Platform
+# Jewaco Electronics
 
-[![Portfolio case study](https://img.shields.io/badge/portfolio-case%20study-3157D5)](https://github.com/oprahayo)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111827)
-![TypeScript](https://img.shields.io/badge/TypeScript-frontend-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-powered-646CFF?logo=vite&logoColor=white)
-![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?logo=pwa&logoColor=white)
+**A mobile-first electronics storefront with price negotiation, customer accounts, order management, and an installable PWA experience.**
 
-Jewaco Electronics is a production-style ecommerce experience for a Nigerian electronics retailer. I designed and built the responsive storefront around a large product catalogue, fast product discovery, account-protected commerce flows, negotiated offers, WhatsApp-assisted sales, and an installable mobile experience.
+[Website](https://jewaco.ng) · [Airo-hosted site](https://jewaco.c37.airoapp.ai) · [Developer profile](https://github.com/oprahayo) · [Setup guide](docs/development.md)
 
-[![Jewaco Electronics desktop storefront](docs/screenshots/01-homepage-desktop.jpg)](https://7z4hnammb2.preview.c37.airoapp.ai/?airoShareToken=6dqNtT6FQV5G)
+![Jewaco storefront](docs/screenshots/01-homepage-desktop.jpg)
 
-[Open the live preview](https://7z4hnammb2.preview.c37.airoapp.ai/?airoShareToken=6dqNtT6FQV5G)
+Jewaco brings product discovery, negotiated offers, checkout, and retail administration into one web application for a Nigerian electronics business. The interface combines a desktop catalogue with a compact mobile layout, two-column product grids, bottom navigation, and WhatsApp-assisted enquiries.
 
-## Project overview
+Project by **Afolayan Opeyemi Ayomikun-Oprah**, developed with GoDaddy Airo AI Builder. This repository contains the actual exported application source, with documented changes for standalone builds and safer settings responses. The [import record](docs/source-import.md) identifies the export and the publication changes.
 
-| Area | Implementation |
+## Inside the project
+
+| Area | Source included |
 | --- | --- |
-| Product | Electronics ecommerce storefront and progressive web app |
-| Catalogue | 417 products across appliances, electronics, power products, and accessories |
-| Frontend | React, TypeScript, and Vite |
-| Routing | React Router |
-| Data layer | TanStack Query with focused catalogue, cart, wishlist, notification, and settings hooks |
-| Authentication | Better Auth React client with protected customer flows |
-| Interface | Responsive desktop/mobile UI, Motion, Lucide icons, CVA utilities, and DM Sans |
-| Discovery | Product, category, brand, and keyword search |
-| Commerce | Product pricing, discounts, cart, wishlist, customer accounts, and negotiated offers |
-| Conversion | WhatsApp product enquiries, sticky support actions, and promotional campaigns |
-| Delivery status | Airo preview; the production domain currently displays a coming-soon page |
+| Storefront | Products, category and brand filters, search, product details, wishlist, cart, and promotional banners |
+| Negotiation | Offers, counter-offer actions, offer events, and customer offer screens |
+| Checkout | Order creation, Paystack initialization and verification routes, bank-transfer proof, and manual crypto-payment review |
+| Accounts | Better Auth email/password integration, protected pages, profiles, and saved delivery addresses |
+| Administration | Products, inventory fields, categories, brands, orders, customers, offers, banners, settings, and payment review |
+| Roles | Customer, store keeper, manager, and super administrator |
+| Mobile | Responsive navigation, web manifest, service worker, and install prompts |
 
-## What the product demonstrates
+The export contains **44 page components, 69 API handlers, and 22 MySQL table definitions**. These counts describe source coverage, not completed end-to-end acceptance tests.
 
-- A real catalogue experience capable of presenting hundreds of products without losing navigation clarity
-- Responsive product grids, category filters, brand discovery, promotional carousels, and mobile bottom navigation
-- Product-detail pages with imagery, descriptions, specifications, stock state, savings, wishlist, cart, negotiation, and WhatsApp actions
-- Authentication and account-creation interfaces for customer-only commerce features
-- Search with responsive results, discount presentation, and fast product discovery
-- PWA installation surfaces and a dedicated mobile storefront layout
-- Cookie-consent, security messaging, notification surfaces, and reusable loading states
-- Modular React architecture built around reusable layouts, product cards, navigation, filters, hooks, and state utilities
+## Technology
 
-## Screenshot gallery
+| Layer | Stack |
+| --- | --- |
+| Interface | React 19, TypeScript, React Router, Tailwind CSS, Radix UI, Lucide, Motion |
+| Data and state | TanStack Query, Zustand, focused catalogue and commerce hooks |
+| Backend | Express 5 and file-based API routes through Vite |
+| Database | MySQL, mysql2, Drizzle ORM and Drizzle Kit |
+| Authentication | Better Auth with role-aware route guards |
+| Tooling | Vite 6, esbuild, Vitest, React Testing Library, ESLint |
 
-### Desktop catalogue
+Browse the [codebase map](docs/codebase-map.md) for entry points and the [product scope](docs/product-scope.md) for implementation boundaries.
 
-![Jewaco desktop catalogue](docs/screenshots/01-homepage-desktop.jpg)
+## Build and inspect
 
-### Product details and conversion actions
+Use **Node.js 22.22 or newer** and npm.
 
-![Jewaco product details](docs/screenshots/02-product-details.jpg)
-
-### Customer authentication
-
-![Jewaco customer login](docs/screenshots/03-authentication.jpg)
-
-### Account creation
-
-![Jewaco account creation](docs/screenshots/04-account-creation.jpg)
-
-### Product search
-
-![Jewaco product search](docs/screenshots/05-product-search.jpg)
-
-### Mobile and PWA experience
-
-<p align="center">
-  <img src="docs/screenshots/06-mobile-storefront.jpg" alt="Jewaco mobile storefront" width="390">
-</p>
-
-## Architecture
-
-```mermaid
-flowchart LR
-    Customer["Desktop or mobile customer"] --> UI["React + TypeScript interface"]
-    UI --> Router["React Router screens"]
-    UI --> Components["Reusable Jewaco components"]
-    Router --> Hooks["Catalogue and commerce hooks"]
-    Components --> Hooks
-    Hooks --> Query["TanStack Query data layer"]
-    Hooks --> Store["Cart and wishlist state"]
-    Query --> Services["Commerce and account services"]
-    Store --> Services
-    Services --> Catalogue["Products, brands and categories"]
-    Services --> Accounts["Authentication and customer records"]
-    Services --> Engagement["Offers, notifications and WhatsApp"]
+```bash
+git clone https://github.com/oprahayo/jewaco-electronics-commerce.git
+cd jewaco-electronics-commerce
+npm ci
+npm run build
+npm run type-check
 ```
 
-The verified source structure and engineering notes are documented in [Codebase map](docs/codebase-map.md) and [Product scope](docs/product-scope.md).
+The build produces frontend assets and `dist/server.bundle.cjs`. Running the full application also requires MySQL and private runtime configuration; follow the [setup guide](docs/development.md) before `npm run dev:local` or `npm start`.
 
-## Source-code status
+GitHub stores the source. GitHub Pages alone cannot run this application's Express API and MySQL backend.
 
-The working implementation is maintained in the private Airo project workspace. This public repository is a technical portfolio case study containing verified screenshots, architecture, feature scope, and the observable codebase structure. It does not pretend to be the primary development repository.
+## Screenshots
 
-Where client and project permissions allow, I can provide a guided technical walkthrough or approved code samples during an interview or project review.
+These images document an earlier hosted preview. The source in this repository comes from the export supplied on **27 November 2026**.
 
-## My contribution
+| Product details | Product search |
+| --- | --- |
+| ![Product details](docs/screenshots/02-product-details.jpg) | ![Product search](docs/screenshots/05-product-search.jpg) |
 
-- Product and ecommerce experience design
-- Responsive storefront and mobile/PWA interface
-- Catalogue, search, product, authentication, cart, wishlist, and offer workflows
-- Conversion-focused WhatsApp and negotiation features
-- Component, hook, state, and route organisation
-- Preview deployment and production-readiness planning
+<img src="docs/screenshots/06-mobile-storefront.jpg" alt="Jewaco mobile storefront" width="360">
 
-## Portfolio relevance
+## Current status
 
-Jewaco demonstrates my ability to translate a commercial retail requirement into a structured product experience that works across desktop and mobile. It shows practical React engineering, ecommerce UX, catalogue design, conversion strategy, responsive implementation, and deployment awareness.
+The source export is available for technical review and further development. Build, TypeScript, and test results are recorded in [Development and validation](docs/development.md).
 
-Built by [Afolayan Opeyemi Ayomikun](https://github.com/oprahayo).
+Some screens are unfinished: saved cards and bank accounts show coming-soon states, wallet actions are incomplete, cars use demo records, and the KYC screen does not persist a verification submission. Production catalogue records, customer data, orders, hosted media, and live credentials are not part of the source ZIP.
+
+The GitHub import is not a new production deployment. Payment, authentication, and order workflows require testing against a configured environment before a fresh deployment.
+
+## Portfolio focus
+
+- Translating retail requirements into customer and administration workflows.
+- Designing responsive catalogue, product, account, and checkout interfaces.
+- Structuring a React/TypeScript frontend around reusable components and focused hooks.
+- Connecting server routes, relational data models, role-aware access, and payment integrations.
+- Preparing an Airo export for source review, reproducible builds, and continued development.
+
+See [NOTICE.md](NOTICE.md) for source, branding, and third-party notices.

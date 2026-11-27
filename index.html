@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/logo.png?v=2" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/logo.png?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <title>Jewaco Electronics — Shop Premium Electronics</title>
+    <meta name="description" content="Browse premium electronics, negotiate prices, and get the best deals on phones, laptops, and more at Jewaco Electronics." />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#3B82F6" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Jewaco Electronics" />
+
+    <!-- iOS PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Jewaco Electronics" />
+    <link rel="apple-touch-icon" href="/logo.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo.png?v=2" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/logo.png?v=2" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/logo.png?v=2" />
+
+    <!-- Android PWA -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    
+    <!-- Windows PWA -->
+    <meta name="msapplication-TileColor" content="#3B82F6" />
+    <meta name="msapplication-TileImage" content="/logo.png?v=2" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Jewaco Electronics — Shop Premium Electronics" />
+    <meta property="og:description" content="Browse premium electronics, negotiate prices, and get the best deals." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jewaco.ng" />
+    <meta property="og:image" content="/logo.png?v=2" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/globals.css" />
+  </head>
+  <body class="fs-unmask-airo-app-builder">
+    <div id="app" class="fs-unmask-airo-app-builder"></div>
+    <script type="module">
+      if (import.meta.env.MODE === 'development') {
+        await import('/dev-tools/src/error-client.ts')
+      }
+      import('/src/main.tsx').catch(err => {
+        window.dispatchEvent(new CustomEvent('vite:initial-error', { detail: err }));
+      })
+    </script>
+    <script src="/analytics.js"></script>
+  </body>
+</html>

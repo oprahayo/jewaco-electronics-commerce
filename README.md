@@ -2,13 +2,21 @@
 
 **A mobile-first electronics storefront with price negotiation, customer accounts, order management, and an installable PWA experience.**
 
-[Website](https://jewaco.ng) · [Airo-hosted site](https://jewaco.c37.airoapp.ai) · [Developer profile](https://github.com/oprahayo) · [Setup guide](docs/development.md)
+[Website](https://jewaco.ng) · [Engineering case study](docs/engineering-case-study.md) · [Developer profile](https://github.com/oprahayo) · [Setup guide](docs/development.md)
 
 ![Jewaco storefront](docs/screenshots/01-homepage-desktop.jpg)
 
 Jewaco brings product discovery, negotiated offers, checkout, and retail administration into one web application for a Nigerian electronics business. The interface combines a desktop catalogue with a compact mobile layout, two-column product grids, bottom navigation, and WhatsApp-assisted enquiries.
 
-Project by **Afolayan Opeyemi Ayomikun-Oprah**, developed with GoDaddy Airo AI Builder. This repository contains the actual exported application source, with documented changes for standalone builds and safer settings responses. The [import record](docs/source-import.md) identifies the export and the publication changes.
+**Developer: Afolayan Opeyemi Ayomikun-Oprah — end-to-end project development using GoDaddy Airo AI Builder.** My responsibility covered the complete project, bringing the customer experience and retail administration together in one application. The [engineering case study](docs/engineering-case-study.md) connects this role to the source, architecture, and validation evidence.
+
+This repository contains the actual exported application source. Export preparation, standalone-build fixes, the settings-response protection, and publication documentation were assisted by Codex. The [import record](docs/source-import.md) identifies the supplied export and these changes. Third-party libraries and generated code remain part of the implementation; this is not a claim that every line was written manually.
+
+## Start a technical review
+
+1. Read the [engineering case study](docs/engineering-case-study.md) for the problem, my role, implementation, and trade-offs.
+2. Use the [codebase map](docs/codebase-map.md) to inspect the frontend, API, authentication, and database.
+3. Follow [development and validation](docs/development.md) to reproduce the build and understand the current test results.
 
 ## Inside the project
 

@@ -2,6 +2,8 @@
 
 **Developer:** Afolayan Opeyemi Ayomikun-Oprah  
 **Role:** End-to-end project development using GoDaddy Airo AI Builder  
+**Client business:** JEWAKO ENTERPRISE (Jewaco Electronics storefront)  
+**Commercial milestone:** Project invoice dated 31 March 2026  
 **Source publication reviewed:** 27 November 2026
 
 [Repository](https://github.com/oprahayo/jewaco-electronics-commerce) · [Project website](https://jewaco.ng) · [Developer profile](https://github.com/oprahayo)
@@ -19,6 +21,8 @@ The implementation combines a conventional catalogue and checkout with offers, c
 I was responsible for developing the project end to end, using GoDaddy Airo AI Builder as a development tool. That scope covers the application as a whole, including the customer experience and administration workflows represented in this source.
 
 The codebase combines generated application code, third-party libraries, and project configuration. The repository publication was assisted by Codex, including export inspection, standalone-build compatibility, settings-response protection, tests, and documentation. These publication changes are recorded in the [source import record](source-import.md). Tool assistance is disclosed so a reviewer can distinguish my project responsibility from the provenance of individual code sections.
+
+An iWorks project invoice dated 31 March 2026 documents hosting/domain services and ecommerce development with negotiation and crypto-payment workflows for the client business. This is a commercial milestone; it does not establish the domain registration date or the exact development start or launch date. The supporting commercial and business records are retained privately.
 
 The source was supplied for publication on 27 November 2026. This import date is not presented as the original development start or launch date, and the export does not include the original platform's Git history.
 
